@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evden Kazanç Rehberi — Tam Sistem</title>
+
+<style>
+/* ================================================= */
+/* GENEL & TEMA */
+/* ================================================= */
+:root{
+  --ana-mavi:#007BFF;
+  --koyu-mavi:#0056b3;
+  --beyaz:#ffffff;
+  --açık-gri:#f9f9f9;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background:#f4f4f4;
+  color:#333;
+  padding-bottom:80px;
+}
+html{scroll-behavior:smooth;}
+.container{
+  width:80%;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* ================================================= */
+/* HEADER */
+/* ================================================= */
+header{
+  background:var(--ana-mavi);
+  color:var(--beyaz);
+  padding:10px 0;
+  border-bottom:3px solid var(--koyu-mavi);
+}
+header h1{
+  float:left;
+  margin:0;
+  font-size:1.8em;
+}
+header nav{
+  float:right;
+  margin-top:5px;
+}
+header ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+header ul li{
+  display:inline-block;
+  padding:0 10px;
+}
+header a{
+  color:var(--beyaz);
+  text-decoration:none;
+  text-transform:uppercase;
+  font-size:14px;
+  transition:color .3s;
+}
+header a:hover{color:#ddd;}
+.panel-btn{
+  background:var(--koyu-mavi);
+  padding:5px 10px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+/* CLEARFIX */
+header::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+
+/* ================================================= */
+/* HERO */
+/* ================================================= */
+.hero{
+  background:var(--beyaz);
+  color:var(--koyu-mavi);
+  min-height:260px;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:45px 0;
+}
+.hero h2{
+  font-size:2.6em;
+  margin-bottom:10px;
+  min-height:1.3em;
+}
+.cta-button{
+  display:inline-block;
+  background:var(--ana-mavi);
+  color:var(--beyaz);
+  padding:10px 22px;
+  margin-top:18px;
+  text-decoration:none;
+  border-radius:5px;
+  font-size:1.1em;
+}
+.cursor{
+  display:inline-block;
+  margin-left:4px;
+  color:var(--koyu-mavi);
+  animation:blink .7s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:0;}
+}
+
+/* ================================================= */
+/* GENEL BÖLÜMLER */
+/* ================================================= */
+section{
+  padding:40px 0;
+  text-align:center;
+}
+section h3{
+  color:var(--ana-mavi);
+  font-size:2em;
+  margin-bottom:25px;
+}
+.alt-renk{background:var(--açık-gri);}
+
+/* ================================================= */
+/* HİZMET KARTLARI */
+/* ================================================= */
+.hizmetler-grid{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.hizmet-kart{
+  background:var(--beyaz);
+  flex:1;
+  min-width:250px;
+  max-width:320px;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  border-top:5px solid var(--ana-mavi);
+  text-align:left;
+}
+.hizmet-kart h4{
+  color:var(--koyu-mavi);
+  margin-top:5px;
+}
+
+/* ================================================= */
+/* ÜRÜN KARTLARI */
+/* ================================================= */
+.urunler-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+.urun-kart{
+  background:var(--beyaz);
+  width:270px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  overflow:hidden;
+}
+.urun-kart img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  background:#e0e0e0;
+}
+.urun-kart-body{
+  padding:12px;
+  text-align:left;
+}
+.urun-kart-body h4{
+  margin:4px 0;
+  color:var(--koyu-mavi);
+}
+.urun-kart-body p{
+  font-size:.9em;
+  color:#555;
+}
+.fiyat{
+  margin-top:4px;
+  font-weight:bold;
+  color:#28a745;
+}
+.urun-btn-row{
+  margin-top:8px;
+}
+.urun-btn{
+  padding:6px 10px;
+  border-radius:4px;
+  border:none;
+  cursor:pointer;
+  font-size:.85em;
+  color:#fff;
+  margin-right:5px;
+}
+.urun-btn.detay{background:var(--koyu-mavi);}
+.urun-btn.sepet{background:#ff9800;}
+.urun-btn.sil{background:#d32f2f;}
+
+/* ================================================= */
+/* YÖNETİCİ PANELİ */
+/* ================================================= */
+.admin-panel-wrapper{
+  max-width:900px;
+  margin:0 auto;
+  background:var(--beyaz);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  text-align:left;
+}
+.admin-form-row{
+  margin-bottom:12px;
+}
+.admin-form-row label{
+  display:block;
+  margin-bottom:4px;
+  font-weight:bold;
+  color:var(--koyu-mavi);
+}
+.admin-form-row input,
+.admin-form-row textarea{
+  width:100%;
+  padding:9px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.admin-btn{
+  padding:9px 16px;
+  border:none;
+  border-radius:5px;
+  background:var(--ana-mavi);
+  color:var(--beyaz);
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:6px;
+  margin-right:6px;
+}
+
+/* ================================================= */
+/* ÜYELİK SİSTEMİ */
+/* ================================================= */
+.auth-wrapper{
+  max-width:650px;
+  margin:0 auto;
+  margin-top:20px;
+  padding:20px;
+  background:var(--beyaz);
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  text-align:left;
+}
+.auth-row{
+  margin-bottom:10px;
+}
+.auth-row label{
+  display:block;
+  margin-bottom:3px;
+  font-weight:bold;
+}
+.auth-row input{
+  width:100%;
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.auth-btn{
+  padding:8px 14px;
+  border-radius:5px;
+  border:none;
+  background:var(--ana-mavi);
+  color:#fff;
+  cursor:pointer;
+  margin-right:8px;
+}
+.auth-info{
+  margin-top:8px;
+  font-size:.85em;
+  color:#555;
+}
+
+/* ================================================= */
+/* SEPET & ÖDEME */
+/* ================================================= */
+.sepet-wrapper{
+  max-width:750px;
+  margin:0 auto;
+  padding:20px;
+  background:var(--beyaz);
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  text-align:left;
+}
+.sepet-item{
+  padding:6px 0;
+  border-bottom:1px solid #eee;
+  font-size:.95em;
+}
+.sepet-toplam{
+  margin-top:10px;
+  font-weight:bold;
+  color:#28a745;
+}
+.odeme-form-row{
+  margin-top:8px;
+}
+.odeme-form-row input,
+.odeme-form-row textarea{
+  width:100%;
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.odeme-btn{
+  margin-top:10px;
+  padding:9px 16px;
+  border-radius:5px;
+  border:none;
+  background:#43a047;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* ================================================= */
+/* ÜRÜN DETAY MODAL + SLIDER + VİDEO + YORUM */
+/* ================================================= */
+#urunModal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.modal-icerik{
+  background:var(--beyaz);
+  width:100%;
+  max-width:850px;
+  max-height:95vh;
+  overflow-y:auto;
+  padding:20px;
+  border-radius:10px;
+  position:relative;
+}
+.kapat{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:28px;
+  cursor:pointer;
+}
+.slider-büyük{
+  width:100%;
+  max-height:350px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#eee;
+}
+.slider-thumb{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.slider-thumb img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:5px;
+  cursor:pointer;
+  opacity:.7;
+  border:2px solid transparent;
+}
+.slider-thumb img.aktif{
+  opacity:1;
+  border-color:var(--ana-mavi);
+}
+.urun-video-wrap{
+  margin-top:15px;
+}
+.urun-video-wrap iframe,
+.urun-video-wrap video{
+  width:100%;
+  max-height:320px;
+}
+
+/* YORUMLAR */
+.yorumlar-wrap{
+  margin-top:18px;
+  text-align:left;
+}
+.yorum-item{
+  padding:6px 0;
+  border-bottom:1px solid #eee;
+  font-size:.9em;
+}
+.yorum-item b{
+  color:var(--koyu-mavi);
+}
+.yorum-form textarea{
+  width:100%;
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.yorum-btn{
+  margin-top:6px;
+  padding:8px 14px;
+  border-radius:5px;
+  border:none;
+  background:var(--ana-mavi);
+  color:#fff;
+  font-size:.9em;
+  cursor:pointer;
+}
+
+/* ================================================= */
+/* SOSYAL FLOAT BUTONLAR + AYSEL */
+/* ================================================= */
+#whatsapp-btn,
+#telegram-btn{
+  position:fixed;
+  right:15px;
+  padding:9px 14px;
+  border-radius:40px;
+  color:#fff;
+  text-decoration:none;
+  font-size:.9em;
+  font-weight:bold;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  z-index:960;
+}
+#whatsapp-btn{
+  bottom:80px;
+  background:#25D366;
+}
+#telegram-btn{
+  bottom:40px;
+  background:#0088cc;
+}
+#yonetici-aysel-rozet{
+  position:fixed;
+  left:10px;
+  bottom:70px;
+  background:rgba(0,0,0,0.8);
+  color:#fff;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:.8em;
+  z-index:960;
+}
+
+/* ================================================= */
+/* FOOTER */
+/* ================================================= */
+footer{
+  background:var(--koyu-mavi);
+  color:var(--beyaz);
+  text-align:center;
+  padding:12px 0;
+  margin-top:25px;
+}
+
+/* ================================================= */
+/* BALON YAĞMURU */
+/* ================================================= */
+#balonCanvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:-1;
+}
+
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+@media(max-width:768px){
+  .container{width:90%;}
+  header h1,header nav{float:none;text-align:center;}
+  header ul li{display:block;padding:4px 0;}
+  .hero h2{font-size:2.1em;}
+  .urun-kart{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <h1>Evden Kazanç Rehberi</h1>
+    <nav>
+      <ul>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#urunler">Ürünler</a></li>
+        <li><a href="#sepet">Sepet</a></li>
+        <li><a href="#kullanici-panel">Üyelik</a></li>
+        <li><a href="#admin-panel" class="panel-btn">Yönetici Paneli</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h2 id="typewriter"></h2><span class="cursor">|</span>
+    <br>
+    <a href="#admin-panel" class="cta-button">Ürün Ekle</a>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="container">
+    <h3>Hizmetlerimiz</h3>
+    <div class="hizmetler-grid">
+      <div class="hizmet-kart">
+        <h4>Ürün Tanıtım Sayfaları</h4>
+        <p>Fotoğraf galerisi ve video ile profesyonel ürün tanıtımı.</p>
+      </div>
+      <div class="hizmet-kart">
+        <h4>Evden Kazanç Modelleri</h4>
+        <p>Dijital ürünler, eğitimler ve rehberler ile kazanç sistemleri.</p>
+      </div>
+      <div class="hizmet-kart">
+        <h4>Otomasyon & Paylaşım</h4>
+        <p>Otomatik sosyal medya paylaşımı ve zamanlayıcı bot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜRÜN LİSTESİ (KULLANICI TARAFI) -->
+<section id="urunler" class="alt-renk">
+  <div class="container">
+    <h3>Ürünler</h3>
+    <div id="urun-listesi" class="urunler-grid"></div>
+  </div>
+</section>
+
+<!-- KULLANICI ÜYELİK -->
+<section id="kullanici-panel">
+  <div class="container">
+    <h3>Kullanıcı Üyelik Sistemi</h3>
+    <div class="auth-wrapper">
+      <div id="auth-guest">
+        <div class="auth-row">
+          <label>Yeni Kullanıcı Adı</label>
+          <input type="text" id="reg-username" placeholder="Yeni kullanıcı adı">
+        </div>
+        <div class="auth-row">
+          <label>Yeni Şifre</label>
+          <input type="password" id="reg-password" placeholder="Yeni şifre">
+        </div>
+        <button class="auth-btn" id="btn-register">Kayıt Ol</button>
+        <hr>
+        <div class="auth-row">
+          <label>Giriş Kullanıcı Adı</label>
+          <input type="text" id="login-username" placeholder="Kullanıcı adı">
+        </div>
+        <div class="auth-row">
+          <label>Giriş Şifre</label>
+          <input type="password" id="login-password" placeholder="Şifre">
+        </div>
+        <button class="auth-btn" id="btn-login">Giriş Yap</button>
+        <div class="auth-info">
+          Not: Veriler tarayıcıda (localStorage) tutulur, demo amaçlıdır.
+        </div>
+      </div>
+
+      <div id="auth-user" style="display:none;">
+        <p><b>Hoş geldin, <span id="currentUserName"></span></b></p>
+        <p>Sepete ekleme ve yorum yapma yetkin aktif.</p>
+        <button class="auth-btn" id="btn-logout" style="background:#d32f2f;">Çıkış Yap</button>
+      </div>
+    </div>
+
+    <!-- SOSYAL MEDYA API AYARLARI + ZAMANLAYICI -->
+    <div class="auth-wrapper" style="margin-top:20px;">
+      <h3>📢 Sosyal Medya Otomasyon Ayarları</h3>
+      <div class="auth-row">
+        <label>Instagram Token</label>
+        <input type="text" id="instaToken" placeholder="Instagram API Token">
+      </div>
+      <div class="auth-row">
+        <label>Facebook Page Token</label>
+        <input type="text" id="fbToken" placeholder="Facebook Page Access Token">
+      </div>
+      <div class="auth-row">
+        <label>TikTok Token</label>
+        <input type="text" id="tikToken" placeholder="TikTok API Token (isteğe bağlı)">
+      </div>
+      <button class="auth-btn" onclick="saveAPI()">API Bilgilerini Kaydet</button>
+      <div class="auth-info">Tokenlar sadece senin tarayıcında saklanır, sunucuya gönderilmez.</div>
+
+      <hr>
+
+      <h3>⏳ Paylaşım Zamanlayıcı Botu</h3>
+      <div class="auth-row">
+        <label>Paylaşım Aralığı</label>
+        <select id="shareTimer" style="width:100%;padding:8px;border-radius:5px;border:1px solid #ccc;">
+          <option value="1">Her 1 saatte bir</option>
+          <option value="3">Her 3 saatte bir</option>
+          <option value="6">Her 6 saatte bir</option>
+          <option value="12">Her 12 saatte bir</option>
+          <option value="24">Her 24 saatte bir</option>
+        </select>
+      </div>
+      <button class="auth-btn" style="background:#0f9d58;" onclick="startScheduler()">Zamanlayıcıyı Başlat</button>
+      <button class="auth-btn" style="background:#d93025;" onclick="stopScheduler()">Zamanlayıcıyı Durdur</button>
+      <div class="auth-info">
+        Tarayıcı açık olduğu sürece belirlediğin aralıkta ürünlerin otomatik paylaşılır.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEPET & ÖDEME -->
+<section id="sepet" class="alt-renk">
+  <div class="container">
+    <h3>Sepet & Ödeme</h3>
+    <div class="sepet-wrapper">
+      <div id="sepet-icerik"></div>
+      <div id="sepet-toplam" class="sepet-toplam"></div>
+
+      <div class="odeme-form-row">
+        <label>Ad Soyad</label>
+        <input type="text" id="odeme-ad">
+      </div>
+      <div class="odeme-form-row">
+        <label>Adres</label>
+        <textarea id="odeme-adres" rows="2"></textarea>
+      </div>
+      <div class="odeme-form-row">
+        <label>Telefon</label>
+        <input type="text" id="odeme-tel">
+      </div>
+      <div class="odeme-form-row">
+        <label>Ödeme Yöntemi (Bilgi)</label>
+        <input type="text" id="odeme-yontem" placeholder="Havale, EFT, Kapıda Ödeme vb.">
+      </div>
+      <button class="odeme-btn" id="btn-odeme">Ödemeyi Tamamla (DEMO)</button>
+      <div class="auth-info">Bu alan gerçek ödeme altyapısı değildir, sadece demo onayı verir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- YÖNETİCİ PANELİ -->
+<section id="admin-panel">
+  <div class="container">
+    <h3>Yönetici Paneli — Ürün Ekleme</h3>
+    <div class="admin-panel-wrapper">
+      <div class="admin-form-row">
+        <label>Ürün Adı</label>
+        <input type="text" id="urunAd">
+      </div>
+      <div class="admin-form-row">
+        <label>Açıklama</label>
+        <textarea id="urunAciklama" rows="3"></textarea>
+      </div>
+      <div class="admin-form-row">
+        <label>Fiyat (₺)</label>
+        <input type="number" id="urunFiyat">
+      </div>
+      <div class="admin-form-row">
+        <label>Fotoğraflar (çoklu seçilebilir)</label>
+        <input type="file" id="urunFoto" accept="image/*" multiple>
+      </div>
+      <div class="admin-form-row">
+        <label>Video Linki (YouTube veya MP4)</label>
+        <input type="url" id="urunVideo">
+      </div>
+      <div class="admin-form-row">
+        <label><input type="checkbox" id="autoShare"> Ürün eklendiğinde otomatik sosyal medya paylaşımı yap</label>
+      </div>
+      <button class="admin-btn" id="urunEkle">Ürünü Kaydet</button>
+      <button class="admin-btn" style="background:#8e44ad;" onclick="manualShare()">Elle Paylaş</button>
+
+      <hr>
+      <h3>Yönetici Ürün Listesi</h3>
+      <div id="adminUrunler" class="urunler-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜRÜN DETAY MODAL -->
+<div id="urunModal">
+  <div class="modal-icerik">
+    <span class="kapat" onclick="modalKapat()">&times;</span>
+    <h2 id="detayBaslik"></h2>
+    <p id="detayAcik"></p>
+    <p id="detayFiyat" style="font-weight:bold;color:#28a745;"></p>
+
+    <img id="sliderBuyuk" class="slider-büyük" alt="Ürün görseli">
+    <div id="thumbs" class="slider-thumb"></div>
+
+    <div id="videoAlani" class="urun-video-wrap"></div>
+
+    <div class="yorumlar-wrap">
+      <h3>Yorumlar</h3>
+      <div id="yorum-listesi"></div>
+      <div class="yorum-form">
+        <textarea id="yorum-metin" rows="2" placeholder="Yorumunu yaz..."></textarea>
+        <button class="yorum-btn" onclick="yorumEkle()">Yorum Gönder</button>
+        <div class="auth-info">Yorum yazmak için giriş yapmış olman gerekir.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOAT BUTONLAR -->
+<a id="whatsapp-btn" href="https://wa.me/905551112233" target="_blank">WhatsApp</a>
+<a id="telegram-btn" href="https://t.me/evdenkazancrehberi" target="_blank">Telegram</a>
+
+<div id="yonetici-aysel-rozet">
+  Yönetici: <b>Aysel Boğmalık</b>
+</div>
+
+<!-- BALON YAĞMURU -->
+<canvas id="balonCanvas"></canvas>
+
+<footer>
+  <p>© 2025 Evden Kazanç Rehberi — Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+/* ================================================= */
+/* TYPEWRITER */
+/* ================================================= */
+const twText=[
+  "Evden Kazanç Rehberi",
+  "Video + Foto Galeri ile Satış",
+  "Üyelik, Sepet, Yorum, Otomasyon Sistemi"
+];
+let twI=0, twJ=0;
+const twEl=document.getElementById("typewriter");
+function twYaz(){
+  if(twJ<twText[twI].length){
+    twEl.textContent+=twText[twI].charAt(twJ++);
+    setTimeout(twYaz,70);
+  }else{
+    setTimeout(twSil,1200);
+  }
+}
+function twSil(){
+  if(twJ>0){
+    twEl.textContent=twText[twI].substring(0,--twJ);
+    setTimeout(twSil,40);
+  }else{
+    twI=(twI+1)%twText.length;
+    setTimeout(twYaz,200);
+  }
+}
+twYaz();
+
+/* ================================================= */
+/* LOCALSTORAGE DB */
+/* ================================================= */
+let urunler = JSON.parse(localStorage.getItem("urunDB") || "[]");
+let users   = JSON.parse(localStorage.getItem("usersDB") || "[]");
+let cart    = JSON.parse(localStorage.getItem("cartDB")  || "[]");
+let comments= JSON.parse(localStorage.getItem("yorumDB") || "[]");
+let currentUser = localStorage.getItem("currentUser") || null;
+
+/* ELEMENTLER */
+const urunListesiDiv  = document.getElementById("urun-listesi");
+const adminUrunlerDiv = document.getElementById("adminUrunler");
+const sepetDiv        = document.getElementById("sepet-icerik");
+const toplamDiv       = document.getElementById("sepet-toplam");
+
+/* ================================================= */
+/* ÜYELİK */
+/* ================================================= */
+const regUser   = document.getElementById("reg-username");
+const regPass   = document.getElementById("reg-password");
+const loginUser = document.getElementById("login-username");
+const loginPass = document.getElementById("login-password");
+const authGuest = document.getElementById("auth-guest");
+const authUser  = document.getElementById("auth-user");
+const curUserSpan = document.getElementById("currentUserName");
+
+document.getElementById("btn-register").onclick = registerUser;
+document.getElementById("btn-login").onclick    = loginUserFunc;
+document.getElementById("btn-logout").onclick   = logoutUserFunc;
+
+function refreshAuthUI(){
+  if(currentUser){
+    authGuest.style.display="none";
+    authUser.style.display="block";
+    curUserSpan.textContent=currentUser;
+  }else{
+    authGuest.style.display="block";
+    authUser.style.display="none";
+  }
+}
+refreshAuthUI();
+
+function registerUser(){
+  const u=regUser.value.trim();
+  const p=regPass.value.trim();
+  if(!u || !p){alert("Kullanıcı adı ve şifre zorunlu.");return;}
+  if(users.find(x=>x.username===u)){alert("Bu kullanıcı adı zaten kayıtlı.");return;}
+  users.push({username:u,password:p});
+  localStorage.setItem("usersDB",JSON.stringify(users));
+  alert("Kayıt başarılı. Şimdi giriş yapabilirsin.");
+  regUser.value="";regPass.value="";
+}
+
+function loginUserFunc(){
+  const u=loginUser.value.trim();
+  const p=loginPass.value.trim();
+  const kayit = users.find(x=>x.username===u && x.password===p);
+  if(!kayit){alert("Hatalı kullanıcı adı veya şifre.");return;}
+  currentUser=u;
+  localStorage.setItem("currentUser",currentUser);
+  refreshAuthUI();
+  loginUser.value="";loginPass.value="";
+  alert("Giriş başarılı.");
+}
+
+function logoutUserFunc(){
+  currentUser=null;
+  localStorage.removeItem("currentUser");
+  refreshAuthUI();
+  alert("Çıkış yapıldı.");
+}
+
+/* ================================================= */
+/* ÜRÜN KARTLARI */
+/* ================================================= */
+function urunKartHtml(u,i,admin){
+  const img = (u.foto && u.foto.length>0) ? u.foto[0] : "";
+  return `
+  <div class="urun-kart">
+    <img src="${img}" alt="">
+    <div class="urun-kart-body">
+      <h4>${u.ad}</h4>
+      <p>${u.acik ? u.acik.substring(0,70)+"..." : ""}</p>
+      <div class="fiyat">${u.fiyat} ₺</div>
+      <div class="urun-btn-row">
+        <button class="urun-btn detay" onclick="detay(${i})">Detay</button>
+        <button class="urun-btn sepet" onclick="sepeteEkle(${i})">Sepete Ekle</button>
+        ${admin?<button class="urun-btn sil" onclick="urunSil(${i})">Sil</button>:""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderUrunler(){
+  urunListesiDiv.innerHTML="";
+  adminUrunlerDiv.innerHTML="";
+  if(urunler.length===0){
+    urunListesiDiv.innerHTML="<p>Henüz ürün eklenmedi.</p>";
+    adminUrunlerDiv.innerHTML="<p>Henüz ürün eklenmedi.</p>";
+    return;
+  }
+  urunler.forEach((u,i)=>{
+    urunListesiDiv.innerHTML  += urunKartHtml(u,i,false);
+    adminUrunlerDiv.innerHTML += urunKartHtml(u,i,true);
+  });
+}
+
+/* ================================================= */
+/* ÜRÜN EKLEME */
+/* ================================================= */
+const urunAd       = document.getElementById("urunAd");
+const urunAciklama = document.getElementById("urunAciklama");
+const urunFiyat    = document.getElementById("urunFiyat");
+const urunFoto     = document.getElementById("urunFoto");
+const urunVideo    = document.getElementById("urunVideo");
+const autoShareChk = document.getElementById("autoShare");
+
+document.getElementById("urunEkle").onclick = function(){
+  const ad   = urunAd.value.trim();
+  const acik = urunAciklama.value.trim();
+  const fiyat= urunFiyat.value.trim();
+  const vid  = urunVideo.value.trim();
+  const files= urunFoto.files;
+
+  if(!ad || !fiyat){
+    alert("Ürün adı ve fiyat zorunlu.");
+    return;
+  }
+
+  const yeni = {ad,acik,fiyat,video:vid,foto:[]};
+
+  if(files.length>0){
+    let ok=0;
+    for(let f of files){
+      const r=new FileReader();
+      r.onload=e=>{
+        yeni.foto.push(e.target.result);
+        if(++ok===files.length) kaydet();
+      };
+      r.readAsDataURL(f);
+    }
+  }else{
+    kaydet();
+  }
+
+  function kaydet(){
+    urunler.push(yeni);
+    localStorage.setItem("urunDB",JSON.stringify(urunler));
+    renderUrunler();
+    urunAd.value="";urunAciklama.value="";urunFiyat.value="";
+    urunFoto.value="";urunVideo.value="";
+    alert("Ürün eklendi.");
+
+    if(autoShareChk.checked){
+      autoSharePost(yeni);
+    }
+  }
+};
+
+function urunSil(i){
+  if(!confirm("Bu ürünü silmek istiyor musun?"))return;
+  urunler.splice(i,1);
+  localStorage.setItem("urunDB",JSON.stringify(urunler));
+  renderUrunler();
+}
+window.urunSil=urunSil;
+
+/* ================================================= */
+/* SEPET */
+/* ================================================= */
+function sepeteEkle(i){
+  if(!currentUser){
+    alert("Sepete eklemek için giriş yapmalısın.");
+    return;
+  }
+  const mevcut = cart.find(c=>c.pid===i);
+  if(mevcut) mevcut.qty++;
+  else cart.push({pid:i,qty:1});
+  localStorage.setItem("cartDB",JSON.stringify(cart));
+  renderSepet();
+  alert("Ürün sepete eklendi.");
+}
+window.sepeteEkle=sepeteEkle;
+
+function renderSepet(){
+  sepetDiv.innerHTML="";
+  let toplam=0;
+  if(cart.length===0){
+    sepetDiv.innerHTML="<p>Sepetiniz boş.</p>";
+    toplamDiv.textContent="";
+    return;
+  }
+  cart.forEach((c,idx)=>{
+    const u=urunler[c.pid];
+    if(!u)return;
+    const ara = Number(u.fiyat)*c.qty;
+    toplam+=ara;
+    sepetDiv.innerHTML+=`
+      <div class="sepet-item">
+        ${u.ad} x ${c.qty} = ${ara} ₺
+        <button style="float:right;font-size:.8em;" onclick="sepettenSil(${idx})">Sil</button>
+      </div>
+    `;
+  });
+  toplamDiv.textContent="Toplam: "+toplam+" ₺";
+}
+
+function sepettenSil(i){
+  cart.splice(i,1);
+  localStorage.setItem("cartDB",JSON.stringify(cart));
+  renderSepet();
+}
+window.sepettenSil=sepettenSil;
+
+document.getElementById("btn-odeme").onclick = function(){
+  if(!currentUser){alert("Ödeme için giriş yapmalısın.");return;}
+  if(cart.length===0){alert("Sepet boş.");return;}
+  const ad=document.getElementById("odeme-ad").value.trim();
+  const adr=document.getElementById("odeme-adres").value.trim();
+  const tel=document.getElementById("odeme-tel").value.trim();
+  if(!ad || !adr || !tel){
+    alert("Ad, adres ve telefon zorunludur.");
+    return;
+  }
+  alert("DEMO: Ödeme başarılı kabul edildi. Sipariş kaydedildi (gerçek değil).");
+  cart=[];
+  localStorage.setItem("cartDB",JSON.stringify(cart));
+  renderSepet();
+};
+
+/* ================================================= */
+/* DETAY MODAL + SLIDER + VİDEO + YORUM */
+/* ================================================= */
+let aktifUrunIndex=null;
+const detayBaslik=document.getElementById("detayBaslik");
+const detayAcik  =document.getElementById("detayAcik");
+const detayFiyat =document.getElementById("detayFiyat");
+const sliderBuyuk=document.getElementById("sliderBuyuk");
+const thumbsDiv  =document.getElementById("thumbs");
+const videoAlani =document.getElementById("videoAlani");
+const yorumListesiDiv=document.getElementById("yorum-listesi");
+
+function detay(i){
+  aktifUrunIndex=i;
+  const u=urunler[i];
+  if(!u)return;
+  detayBaslik.textContent=u.ad;
+  detayAcik.textContent=u.acik||"";
+  detayFiyat.textContent=u.fiyat+" ₺";
+
+  // foto slider
+  thumbsDiv.innerHTML="";
+  if(u.foto && u.foto.length>0){
+    sliderBuyuk.src=u.foto[0];
+    u.foto.forEach((f,idx)=>{
+      const img=document.createElement("img");
+      img.src=f;
+      if(idx===0) img.classList.add("aktif");
+      img.onclick=function(){sliderGorselSec(idx);};
+      thumbsDiv.appendChild(img);
+    });
+  }else{
+    sliderBuyuk.src="";
+    thumbsDiv.innerHTML="<p>Bu ürüne fotoğraf eklenmemiş.</p>";
+  }
+
+  // video
+  videoAlani.innerHTML="";
+  if(u.video){
+    videoAlani.innerHTML=videoEmbedHtml(u.video);
+  }
+
+  renderYorumlar(i);
+
+  document.getElementById("urunModal").style.display="flex";
+}
+window.detay=detay;
+
+function sliderGorselSec(idx){
+  const u=urunler[aktifUrunIndex];
+  if(!u || !u.foto || !u.foto[idx])return;
+  sliderBuyuk.src=u.foto[idx];
+  const imgs=thumbsDiv.querySelectorAll("img");
+  imgs.forEach((im,k)=>{
+    if(k===idx) im.classList.add("aktif");
+    else im.classList.remove("aktif");
+  });
+}
+
+function videoEmbedHtml(url){
+  const u=url.trim();
+  if(u.includes("youtube.com/watch") || u.includes("youtu.be")){
+    let id="";
+    if(u.includes("watch")){
+      const p=new URLSearchParams(u.split("?")[1]);
+      id=p.get("v");
+    }else{
+      id=u.split("/").pop();
+    }
+    if(id){
+      return <iframe src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>;
+    }
+  }
+  return <video controls src="${u}"></video>;
+}
+
+function modalKapat(){
+  document.getElementById("urunModal").style.display="none";
+}
+window.modalKapat=modalKapat;
+
+/* YORUM SİSTEMİ */
+function renderYorumlar(pid){
+  const liste=comments.filter(c=>c.pid===pid);
+  if(liste.length===0){
+    yorumListesiDiv.innerHTML="<p>Henüz yorum yok.</p>";
+    return;
+  }
+  yorumListesiDiv.innerHTML="";
+  liste.forEach(c=>{
+    yorumListesiDiv.innerHTML+=`
+      <div class="yorum-item">
+        <b>${c.user}</b> <span style="font-size:.8em;color:#777;">${c.time}</span><br>
+        ${c.text}
+      </div>
+    `;
+  });
+}
+
+function yorumEkle(){
+  if(!currentUser){
+    alert("Yorum yazmak için giriş yapmalısın.");
+    return;
+  }
+  const t=document.getElementById("yorum-metin").value.trim();
+  if(!t){alert("Yorum boş olamaz.");return;}
+  comments.push({
+    pid:aktifUrunIndex,
+    user:currentUser,
+    text:t,
+    time:new Date().toLocaleString("tr-TR")
+  });
+  localStorage.setItem("yorumDB",JSON.stringify(comments));
+  document.getElementById("yorum-metin").value="";
+  renderYorumlar(aktifUrunIndex);
+}
+window.yorumEkle=yorumEkle;
+
+/* ================================================= */
+/* SOSYAL MEDYA API & PAYLAŞIM */
+/* ================================================= */
+function saveAPI(){
+  localStorage.setItem("insta",document.getElementById("instaToken").value.trim());
+  localStorage.setItem("fb",document.getElementById("fbToken").value.trim());
+  localStorage.setItem("tiktok",document.getElementById("tikToken").value.trim());
+  alert("API bilgileri kaydedildi.");
+}
+
+function autoSharePost(u){
+  const insta=localStorage.getItem("insta");
+  const fb   =localStorage.getItem("fb");
+  const tiktok=localStorage.getItem("tiktok");
+  if(!insta && !fb && !tiktok) return;
+
+  const msg=${u.ad} yayında! Fiyat: ${u.fiyat}₺\nEvden Kazanç Rehberi sisteminden incele.;
+  const img=u.foto && u.foto[0] ? u.foto[0] : "";
+
+  // Buradaki fetch'ler gerçek ortamda backend proxy ile çalıştırılmalı.
+  if(insta){
+    console.log("Instagram paylaşımı için hazırlık:", msg);
+    // Örnek:
+    // fetch('https://graph.facebook.com/v17.0/me/media?...')
+  }
+  if(fb){
+    console.log("Facebook paylaşımı için hazırlık:", msg);
+  }
+  if(tiktok){
+    console.log("TikTok paylaşımı için hazırlık:", msg);
+  }
+}
+
+function manualShare(){
+  if(urunler.length===0){alert("Paylaşılacak ürün yok.");return;}
+  urunler.forEach(u=>autoSharePost(u));
+  alert("Elle paylaşım (demo) çalıştırıldı. Konsolda log görürsün.");
+}
+window.manualShare=manualShare;
+
+/* ZAMANLAYICI BOT */
+let shareInterval=null;
+
+function startScheduler(){
+  const saat=Number(document.getElementById("shareTimer").value);
+  if(!saat){alert("Geçersiz saat aralığı.");return;}
+  localStorage.setItem("shareIntervalH",saat);
+  stopScheduler(false);
+  shareInterval=setInterval(()=>{
+    urunler.forEach(u=>autoSharePost(u));
+    console.log("⏳ Otomatik paylaşım çalıştı:", new Date().toLocaleString("tr-TR"));
+  }, saat*60*60*1000);
+  alert(Zamanlayıcı aktif. Her ${saat} saatte bir otomatik paylaşım yapılacak (demo).);
+}
+window.startScheduler=startScheduler;
+
+function stopScheduler(alertFlag=true){
+  if(shareInterval){
+    clearInterval(shareInterval);
+    shareInterval=null;
+  }
+  if(alertFlag) alert("Zamanlayıcı durduruldu.");
+}
+window.stopScheduler=stopScheduler;
+
+/* ================================================= */
+/* BALON YAĞMURU ANİMASYONU */
+/* ================================================= */
+const balonCanvas=document.getElementById("balonCanvas");
+const bctx=balonCanvas.getContext("2d");
+function resizeCanvas(){
+  balonCanvas.width=window.innerWidth;
+  balonCanvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+let balonlar=[];
+for(let i=0;i<80;i++){
+  balonlar.push({
+    x:Math.random()*balonCanvas.width,
+    y:Math.random()*balonCanvas.height,
+    r:5+Math.random()*10,
+    s:1+Math.random()*2,
+    c:hsl(${Math.random()*360},90%,60%)
+  });
+}
+function balonAnim(){
+  bctx.clearRect(0,0,balonCanvas.width,balonCanvas.height);
+  for(let b of balonlar){
+    bctx.beginPath();
+    bctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    bctx.fillStyle=b.c;
+    bctx.fill();
+    b.y+=b.s;
+    if(b.y>balonCanvas.height+10){
+      b.y=-10;
+      b.x=Math.random()*balonCanvas.width;
+    }
+  }
+  requestAnimationFrame(balonAnim);
+}
+balonAnim();
+
+/* ================================================= */
+/* SAYFA AÇILIŞTA */
+/* ================================================= */
+function init(){
+  renderUrunler();
+  renderSepet();
+  // Zamanlayıcı otomatik devam
+  const saat=localStorage.getItem("shareIntervalH");
+  if(saat){
+    shareInterval=setInterval(()=>{
+      urunler.forEach(u=>autoSharePost(u));
+      console.log("♻ Otomatik paylaşım tekrar çalıştı:", new Date().toLocaleString("tr-TR"));
+    }, saat*60*60*1000);
+  }
+}
+init();
+</script>
+
+</body>
+</html>
